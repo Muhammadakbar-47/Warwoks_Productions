@@ -1,0 +1,176 @@
+/* 1. Imports */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* 2. Global Resets */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body { 
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Roboto', 'Poppins', sans-serif; /* Roboto sebagai utama, Poppins sebagai fallback */
+  line-height: 1.6; /* Opsional: agar teks Roboto lebih enak dibaca */
+}
+
+/* Untuk semua judul/heading */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; /* Montserrat terlihat bagus pada weight tebal */
+  letter-spacing: -0.02em; /* Opsional: memberikan kesan modern pada judul */
+}
+
+/* 3. Custom Scrollbar */
+::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+::-webkit-scrollbar-track { 
+  background: #0f1e27; 
+}
+
+::-webkit-scrollbar-thumb { 
+  background: #5289AD; 
+  border-radius: 3px; 
+}
+
+/* 4. Animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } 
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); } 
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 
+  50% { opacity: 0.4; }
+}
+
+/* 5. Media Queries */
+@media (max-width: 768px) {
+  .desktop-nav { 
+    display: none !important; 
+  }
+  .mobile-menu-btn { 
+    display: flex !important; 
+  }
+  .about-grid { 
+    grid-template-columns: 1fr !important; 
+    gap: 40px !important; 
+  }
+}
+
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-load {
+  animation: fadeSlideUp 1s ease-out forwards;
+}
+
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out; 
+  visibility: hidden; 
+}
+
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Animasi dasar untuk setiap kartu service */
+.service-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Saat section aktif, kartu akan muncul */
+.service-card.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animasi Kartu saat Ganti Tab atau Scroll */
+.porto-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.porto-card.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Hover effect untuk gambar di dalam kontainer */
+.porto-image-container img {
+  transition: transform 0.5s ease;
+}
+
+.porto-card-inner:hover .porto-image-container img {
+  transform: scale(1.1);
+}
+/* --- Logika Muncul Saat Scroll --- */
+.contact-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.contact-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Logika Interaksi Input --- */
+.contact-input:focus {
+  border-color: #5289AD !important;
+  background: rgba(82, 137, 173, 0.1) !important;
+  box-shadow: 0 0 0 4px rgba(82, 137, 173, 0.15);
+}
+
+/* Logika Button saat diklik */
+button:active {
+  transform: scale(0.98);
+}
